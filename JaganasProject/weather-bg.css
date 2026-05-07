@@ -1,0 +1,365 @@
+/* Weather Background Container */
+.weather-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    transition: all 1s ease;
+}
+
+/* Base Weather Classes */
+.weather-sunny {
+    background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+    animation: sunnyPulse 3s ease-in-out infinite;
+}
+
+.weather-cloudy {
+    background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%);
+}
+
+.weather-rainy {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.weather-windy {
+    background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+    animation: windMove 8s linear infinite;
+}
+
+.weather-cold {
+    background: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+}
+
+.weather-thunder {
+    background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+    animation: thunderFlash 0.5s ease-in-out infinite;
+}
+
+.weather-storm {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    animation: stormClouds 4s ease-in-out infinite;
+}
+
+.weather-snow {
+    background: linear-gradient(135deg, #e6e9f0 0%, #eef1f5 100%);
+}
+
+/* Weather Elements */
+.sun {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #ffd700, #ffb347);
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+    animation: sunGlow 3s ease-in-out infinite;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.cloud1 {
+    width: 120px;
+    height: 80px;
+    top: 80px;
+    left: -150px;
+    animation: cloudMove 15s linear infinite;
+}
+
+.cloud2 {
+    width: 180px;
+    height: 110px;
+    top: 200px;
+    right: -200px;
+    animation: cloudMove 20s linear infinite reverse;
+}
+
+.cloud3 {
+    width: 90px;
+    height: 60px;
+    top: 300px;
+    left: -100px;
+    animation: cloudMove 12s linear infinite;
+}
+
+/* Rain Drops */
+.rain {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: linear-gradient(to bottom, #00f, #0ff);
+    border-radius: 50%;
+    animation: rainFall linear infinite;
+    animation-duration: 100s;
+}
+
+/* Snow Flakes */
+.snow {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: snowFall linear infinite;
+}
+
+/* Lightning Effect */
+.lightning {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    animation: lightningFlash 5s linear infinite;
+}
+
+/* Wind Lines */
+.wind-line {
+    position: absolute;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    animation: windBlow 1s linear infinite;
+}
+
+/* Thunder Effect */
+.thunder {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    animation: thunderBolt 4s linear infinite;
+}
+
+/* Animations */
+@keyframes sunnyPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.9; }
+}
+
+@keyframes sunGlow {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes cloudMove {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(200%); }
+}
+
+@keyframes rainFall {
+    from {
+        transform: translateY(-100px);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+@keyframes snowFall {
+    from {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes lightningFlash {
+    0%, 90%, 100% { opacity: 0; }
+    92%, 94%, 96%, 98% { opacity: 1; }
+}
+
+@keyframes thunderBolt {
+    0%, 95%, 100% { opacity: 0; }
+    96%, 97%, 98%, 99% { opacity: 1; }
+}
+
+@keyframes windBlow {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    to {
+        transform: translateX(100vw);
+        opacity: 0;
+    }
+}
+
+@keyframes windMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes stormClouds {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Weather Indicator */
+.weather-indicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.weather-indicator:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.05);
+}
+
+.weather-icon {
+    font-size: 20px;
+}
+
+.weather-text {
+    font-weight: 500;
+}
+
+/* Weather Controls */
+.weather-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 10px 15px;
+    border-radius: 30px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.weather-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.weather-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.weather-btn.active {
+    background: #667eea;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+/* City Skyline */
+.city-skyline {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.4;
+    filter: blur(1px);
+}
+
+.city-building {
+    position: absolute;
+    bottom: 0;
+    background: rgba(20, 20, 40, 0.4);
+    backdrop-filter: blur(2px);
+    border-radius: 3px 3px 0 0;
+    transition: all 0.3s;
+}
+
+/* Building sizes and positions */
+.building-1 { width: 22px; height: 35px; left: 3%; }
+.building-2 { width: 30px; height: 55px; left: 8%; }
+.building-3 { width: 25px; height: 42px; left: 14%; }
+.building-4 { width: 38px; height: 70px; left: 19%; }
+.building-5 { width: 28px; height: 50px; left: 26%; }
+.building-6 { width: 35px; height: 62px; left: 32%; }
+.building-7 { width: 26px; height: 45px; left: 38%; }
+.building-8 { width: 42px; height: 78px; left: 43%; }
+.building-9 { width: 32px; height: 58px; left: 50%; }
+.building-10 { width: 24px; height: 38px; left: 56%; }
+.building-11 { width: 36px; height: 65px; left: 61%; }
+.building-12 { width: 30px; height: 52px; left: 67%; }
+.building-13 { width: 40px; height: 73px; left: 73%; }
+.building-14 { width: 26px; height: 44px; left: 80%; }
+.building-15 { width: 32px; height: 55px; left: 85%; }
+.building-16 { width: 24px; height: 36px; left: 91%; }
+.building-17 { width: 28px; height: 48px; left: 96%; }
+
+/* Building windows */
+.building-window {
+    position: absolute;
+    width: 5px;
+    height: 7px;
+    background: rgba(255, 200, 100, 0.5);
+    border-radius: 1px;
+    animation: windowTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes windowTwinkle {
+    0%, 100% { opacity: 0.4; background: rgba(255, 200, 100, 0.5); }
+    50% { opacity: 0.8; background: rgba(255, 220, 80, 0.7); }
+}
+
+/* City reflection in water (for rainy weather) */
+.city-reflection {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 2;
+}
+
+/* For rainy weather, show reflection */
+.weather-rainy .city-reflection,
+.weather-thunder .city-reflection,
+.weather-storm .city-reflection {
+    opacity: 0.5;
+}

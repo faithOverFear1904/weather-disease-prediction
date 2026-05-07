@@ -1,0 +1,379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Add subtle gradient overlay for better form contrast */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.1) 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Weather Sidebar - Top Left Position */
+.weather-sidebar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 8px 15px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-toggle {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-toggle:hover {
+    transform: rotate(90deg);
+}
+
+.weather-icons {
+    display: none;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.weather-sidebar.expanded .weather-icons {
+    display: flex;
+}
+
+.weather-icon-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 30px;
+    padding: 6px 12px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.weather-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.weather-icon-btn.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.weather-emoji {
+    font-size: 18px;
+}
+
+.weather-name {
+    font-size: 12px;
+}
+
+/* Form Container - Enhanced for clarity */
+.register-container, .login-container {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    max-height: fit-content;
+    overflow: hidden;
+    animation: slideUp 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Add inner background for better text contrast */
+.register-body, .login-body {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.register-header, .login-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.register-header h1, .login-header h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.register-header p, .login-header p {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.required:after {
+    content: " *";
+    color: red;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: all 0.3s;
+    background: white;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+/* Messages */
+.error-message, .success-message {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 3px solid #f5c6cb;
+}
+
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    border-left: 3px solid #c3e6cb;
+}
+
+/* Buttons */
+.btn-register, .btn-login {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 5px;
+}
+
+.btn-register:hover, .btn-login:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Links */
+.login-link, .register-link {
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    font-size: 13px;
+}
+
+.login-link a, .register-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-link a:hover, .register-link a:hover {
+    text-decoration: underline;
+}
+
+/* City Skyline - Subtle Background */
+.city-skyline {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.4;
+    filter: blur(1px);
+}
+
+.city-building {
+    position: absolute;
+    bottom: 0;
+    background: rgba(20, 20, 40, 0.4);
+    backdrop-filter: blur(2px);
+    border-radius: 3px 3px 0 0;
+    transition: all 0.3s;
+}
+
+/* Building sizes - More compact */
+.building-1 { width: 22px; height: 35px; left: 3%; }
+.building-2 { width: 30px; height: 55px; left: 8%; }
+.building-3 { width: 25px; height: 42px; left: 14%; }
+.building-4 { width: 38px; height: 70px; left: 19%; }
+.building-5 { width: 28px; height: 50px; left: 26%; }
+.building-6 { width: 35px; height: 62px; left: 32%; }
+.building-7 { width: 26px; height: 45px; left: 38%; }
+.building-8 { width: 42px; height: 78px; left: 43%; }
+.building-9 { width: 32px; height: 58px; left: 50%; }
+.building-10 { width: 24px; height: 38px; left: 56%; }
+.building-11 { width: 36px; height: 65px; left: 61%; }
+.building-12 { width: 30px; height: 52px; left: 67%; }
+.building-13 { width: 40px; height: 73px; left: 73%; }
+.building-14 { width: 26px; height: 44px; left: 80%; }
+.building-15 { width: 32px; height: 55px; left: 85%; }
+.building-16 { width: 24px; height: 36px; left: 91%; }
+.building-17 { width: 28px; height: 48px; left: 96%; }
+
+/* Building Windows - More subtle */
+.building-window {
+    position: absolute;
+    width: 5px;
+    height: 7px;
+    background: rgba(255, 200, 100, 0.5);
+    border-radius: 1px;
+    animation: windowTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes windowTwinkle {
+    0%, 100% { opacity: 0.4; background: rgba(255, 200, 100, 0.5); }
+    50% { opacity: 0.8; background: rgba(255, 220, 80, 0.7); }
+}
+
+/* City Reflection - More subtle */
+.city-reflection {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 2;
+}
+
+.weather-rainy .city-reflection,
+.weather-thunder .city-reflection,
+.weather-storm .city-reflection {
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .register-body, .login-body {
+        padding: 15px;
+    }
+    
+    .weather-sidebar {
+        top: 10px;
+        left: 10px;
+        padding: 5px 12px;
+    }
+    
+    .weather-icon-btn {
+        padding: 4px 10px;
+    }
+    
+    .weather-name {
+        display: none;
+    }
+    
+    .register-container, .login-container {
+        max-width: 95%;
+        margin: 60px 10px 20px 10px;
+    }
+    
+    .city-skyline {
+        height: 50px;
+        opacity: 0.3;
+    }
+    
+    .city-building {
+        background: rgba(20, 20, 40, 0.3);
+    }
+}
